@@ -60,7 +60,6 @@ Each script runs in its own subprocess — failures are isolated and don't affec
 | `install-oh-my-posh.sh` | Oh My Posh prompt |
 | `install-dev-tools.sh` | lazygit, gh, clang, lldb, cmake, stylua, anki, node, npm |
 | `install-yazi.sh` | Yazi file manager + fd, ripgrep, fzf, zoxide |
-| `install-taskwarrior.sh` | task, timew, vit |
 | `install-ollama.sh` | Ollama (local LLMs) + Open WebUI |
 | `set-shell.sh` | Sets zsh as default shell |
 

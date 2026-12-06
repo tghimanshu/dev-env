@@ -71,7 +71,6 @@ if [ -d "$REPO_NAME" ]; then
   stow -R -t ~ ohmyposh
   # stow starship
   stow -R -t ~ local
-  stow -R -t ~ taskwarrior
   stow -R -t ~ git
   stow -R -t ~ hypr
   stow -R -t ~ waybar
@@ -79,32 +78,6 @@ if [ -d "$REPO_NAME" ]; then
 
   add_to_path "$HOME/.local/scripts"
   add_ctrl_f
-
-  # Source taskwarrior aliases into shell
-  ALIAS_LINE="source \$HOME/.config/taskwarrior/taskrc_aliases.sh"
-  if [[ -f $HOME/.zshrc ]]; then
-    grep -qF "$ALIAS_LINE" ~/.zshrc || echo "$ALIAS_LINE" >> ~/.zshrc
-  fi
-  if [[ -f $HOME/.bashrc ]]; then
-    grep -qF "$ALIAS_LINE" ~/.bashrc || echo "$ALIAS_LINE" >> ~/.bashrc
-  fi
-
-  # Taskwarrior reads ~/.taskrc by default — symlink to the stowed config.
-  # Use -L to detect whether it's already a symlink (covers absent, broken-link,
-  # and regular-file cases). Force-recreate if it's not already a symlink so that
-  # broken symlinks from a previous partial run don't silently leave the wrong target.
-  TASKRC_LINK="$HOME/.taskrc"
-  TASKRC_TARGET="$HOME/.config/taskwarrior/.taskrc"
-  if [ -L "$TASKRC_LINK" ]; then
-    echo "~/.taskrc is already a symlink — skipping."
-  else
-    if [ -e "$TASKRC_LINK" ]; then
-      echo "~/.taskrc exists as a real file — backing up and replacing with symlink."
-      mv "$TASKRC_LINK" "$TASKRC_LINK.backup"
-    fi
-    ln -sf "$TASKRC_TARGET" "$TASKRC_LINK"
-    echo "Linked ~/.taskrc → $TASKRC_TARGET"
-  fi
 
 else
   echo "Failed to clone the repository."

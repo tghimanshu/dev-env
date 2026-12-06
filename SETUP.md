@@ -17,7 +17,6 @@ Everything in this setup is version-controlled across two repos:
 │   ├── nvim/                   → ~/.config/nvim/
 │   ├── tmux/                   → ~/.config/tmux/
 │   ├── zsh/                    → ~/.zshrc
-│   ├── taskwarrior/            → ~/.config/taskwarrior/
 │   ├── notes/                  → ~/personal/notes/
 │   ├── ohmyposh/               → ~/.config/ohmyposh/
 │   └── local/                  → ~/.local/scripts/
@@ -27,7 +26,6 @@ Everything in this setup is version-controlled across two repos:
     ├── install-dotfiles.sh     ← Clone dotfiles + stow all packages
     ├── install-dev-tools.sh    ← CLI tools (lazygit, gh, clang, anki...)
     ├── install-yazi.sh         ← Yazi file manager + deps (fd, rg, fzf, zoxide)
-    ├── install-taskwarrior.sh  ← task, timew, vit
     ├── install-ollama.sh       ← Ollama (local LLMs) + Open WebUI
     ├── install-ghostty.sh      ← Ghostty terminal
     ├── install-stow.sh         ← GNU Stow
@@ -103,71 +101,7 @@ nvim                          # open dashboard — check new buttons + quote foo
 
 ---
 
-### 2. Taskwarrior (`dotfiles/taskwarrior/`)
-
-**What it is:** Free, offline, terminal-native task manager. `task add` in under 1 second. No app, no browser, no slow load.
-
-**Apply:**
-```bash
-cd ~/personal/dotfiles
-stow -t ~ taskwarrior
-
-# Stow puts .taskrc at ~/.config/taskwarrior/.taskrc
-# but taskwarrior reads from ~/.taskrc by default — symlink it:
-ln -sf ~/.config/taskwarrior/.taskrc ~/.taskrc
-
-# Source aliases (or restart shell after install-dotfiles adds it to .zshrc)
-source ~/.config/taskwarrior/taskrc_aliases.sh
-```
-
-**Install:**
-```bash
-sh ~/personal/dev-env/omarchy/install-taskwarrior.sh
-```
-
-**Test:**
-```bash
-task --version                        # should print version
-
-# Add test tasks
-task add "Test task 1" project:work priority:H due:today
-task add "Read obsidian.nvim docs" project:learn +review
-task add "Solve Two Sum" project:dsa +quick
-task add "Set up Ollama" project:ship priority:M
-
-task next                             # see urgency-sorted list
-today                                 # alias: tasks due today
-morning                               # alias: full morning standup view
-twork                                 # alias: all work tasks
-tdsa                                  # alias: all dsa tasks
-
-task 1 done                           # mark first task done
-timew start project:learn             # start time tracking
-timew stop                            # stop
-twday                                 # alias: see today's tracked time
-```
-
-**Your project buckets:**
-
-| Project | Command | Purpose |
-|---------|---------|---------|
-| `work` | `twork` | Office tasks |
-| `learn` | `tlearn` | Courses, reading |
-| `dsa` | `tdsa` | LeetCode, algorithms |
-| `ai` | `tai` | LLM experiments |
-| `systems` | `tsys` | C/C++, OS internals |
-| `ship` | `tship` | Side projects to deploy |
-| `life` | `tlife` | Personal admin |
-
-**iPhone sync (Inthe.AM):**
-1. Sign up at [inthe.am](https://inthe.am) (free, login with Google)
-2. Follow setup — get your cert files
-3. Uncomment the sync block at the bottom of `~/.taskrc`
-4. Run `task sync`
-
----
-
-### 3. Ollama + Open WebUI (`install-ollama.sh`)
+### 2. Ollama + Open WebUI (`install-ollama.sh`)
 
 **What it is:** Run LLMs locally on your laptop. 100% private, no API keys, no cost. Open WebUI gives you a ChatGPT-like browser interface talking to your local models.
 
@@ -203,7 +137,7 @@ providers = {
 
 ---
 
-### 4. Yazi File Manager (`install-yazi.sh`)
+### 3. Yazi File Manager (`install-yazi.sh`)
 
 **What it is:** A blazing fast terminal file manager with image previews, archive browsing, and native Neovim integration.
 
@@ -226,7 +160,7 @@ yazi                                  # open in terminal
 
 ---
 
-### 5. Dev Tools (`install-dev-tools.sh`)
+### 4. Dev Tools (`install-dev-tools.sh`)
 
 Installs: `lazygit`, `gh` (GitHub CLI), `clang`, `lldb`, `cmake`, `stylua`, `anki`, `nodejs`, `npm`, `python-pip`
 
@@ -282,19 +216,6 @@ anki                                  # open Anki flashcards app
 | `<leader>gs` | Git status (fugitive) |
 | `<leader>gd` | Git diff split |
 | `<leader>gb` | Git blame |
-
-### Shell Aliases (taskwarrior)
-
-| Alias | Command |
-|-------|---------|
-| `tn` | `task next` — what to work on now |
-| `ta` | `task add` |
-| `td` | `task done` |
-| `twork/tlearn/tdsa/tai/tsys/tship` | Filter by project |
-| `today` | Tasks due today |
-| `overdue` | Past due tasks |
-| `morning` | Full standup view |
-| `twday` | Today's tracked time |
 
 ---
 

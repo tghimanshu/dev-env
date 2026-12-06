@@ -26,7 +26,6 @@ run install-oh-my-posh.sh
 
 run install-dev-tools.sh
 run install-yazi.sh
-# run install-taskwarrior.sh
 
 # ── Hub / Network Services ─────────────────────────────────────────────────────
 # Comment out any service you don't want.
