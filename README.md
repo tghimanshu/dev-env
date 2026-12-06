@@ -85,8 +85,3 @@ They are managed with GNU Stow — see `install-dotfiles.sh` for what gets stowe
 |---|---|
 | `Ctrl+F` | Open tmux-sessionizer (project switcher) |
 | `<leader>nd` | Open today's daily note in Neovim |
-
-## Legacy / Deprecated
-
-The `runs/` directory and `dev-env` script are from an older Ubuntu/apt-based workflow
-and are no longer used. The `omarchy/` scripts are the current standard.
