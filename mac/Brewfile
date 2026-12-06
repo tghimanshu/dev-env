@@ -1,0 +1,118 @@
+tap "dopplerhq/doppler", "https://github.com/DopplerHQ/homebrew-doppler.git"
+tap "nikitabobko/tap"
+tap "oven-sh/bun"
+# Cross-platform make
+brew "cmake"
+# Command-line tool to interact with exercism.io
+brew "exercism"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Create thumbnails for your video files
+brew "ffmpegthumbnailer"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GitHub command-line tool
+brew "gh"
+# Quickly rewrite git repository history
+brew "git-filter-repo"
+# GNU Privacy Guard (OpenPGP)
+brew "gnupg"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Improved top (interactive process viewer)
+brew "htop"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# AI coding agent for your terminal
+brew "kimi-code"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.14"
+# Clone of ls with colorful output, file type icons, and more
+brew "lsd"
+# Package manager for the Lua programming language
+brew "luarocks"
+# Run a Kubernetes cluster locally
+brew "minikube"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Manage multiple Node.js versions
+brew "nvm"
+# Prompt theme engine for any shell
+brew "oh-my-posh"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# AI coding agent, built for the terminal
+brew "opencode"
+# Development kit for the Java programming language
+brew "openjdk"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
+# Simple powerful testing with Python
+brew "pytest"
+# Cross-platform application and UI framework
+brew "qt"
+# Safe, concurrent, practical language
+brew "rust"
+# Organize software neatly under a single directory tree (e.g. /usr/local)
+brew "stow"
+# Opinionated Lua code formatter
+brew "stylua"
+# Modernized, complete, self-contained TeX/LaTeX engine
+brew "tectonic"
+# Terminal multiplexer
+brew "tmux"
+# Parser generator tool
+brew "tree-sitter-cli"
+# Command-line unarchiving tools supporting multiple formats
+brew "unar"
+# Generate your Xcode project from a spec file and your folder structure
+brew "xcodegen"
+# Blazing fast terminal file manager written in Rust, based on async I/O
+brew "yazi"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
+brew "oven-sh/bun/bun", trusted: true
+# AeroSpace is an i3-like tiling window manager for macOS
+cask "nikitabobko/tap/aerospace", trusted: true
+# Chromium based browser
+cask "arc"
+# Multi-track audio editor and recorder
+cask "audacity"
+# Terminal-based AI coding assistant
+cask "claude-code"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Brings the power of Copilot coding agent directly to your terminal
+cask "copilot-cli"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Client for the Google Drive storage service
+cask "google-drive"
+# Free and open-source media player
+cask "iina"
+# Open-source software for live streaming and screen recording
+cask "obs"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
+# Open-source BitTorrent client
+cask "transmission"
+# Open-source code editor
+cask "visual-studio-code"
+# Multimedia player
+cask "vlc"
+vscode "vscodevim.vim"
+go "github.com/bootdotdev/bootdev"
+uv "harbor[daytona]", with: ["daytona>=0.192, <1"]
+uv "yt-dlp"
+npm "@deepseek-ai/dsh"
+npm "@google/gemini-cli"
+npm "corepack"

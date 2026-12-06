@@ -3,6 +3,28 @@
 This repo contains idempotent install scripts for the LifeOS running on **Omarchy (Arch Linux + Hyprland)**.
 Every script is safe to re-run at any time — it will skip work that is already done.
 
+## macOS
+
+```bash
+git clone git@github.com:tghimanshu/dev-env.git ~/personal/dev-env
+~/personal/dev-env/mac/bootstrap-mac.sh        # --dry to preview, --no-brew to only relink
+```
+
+Installs Homebrew, everything in [`mac/Brewfile`](mac/Brewfile) (formulae, casks, VS Code
+extensions, go/uv/npm tools), clones + stows dotfiles (`zsh git nvim tmux local ohmyposh`),
+then installs tmux and nvim plugins. Re-runnable.
+
+Keep the Brewfile honest:
+
+```bash
+brew bundle dump --file=~/personal/dev-env/mac/Brewfile --force   # after installing something
+brew bundle cleanup --file=~/personal/dev-env/mac/Brewfile        # what's installed but not listed
+```
+
+---
+
+# Omarchy (Arch Linux)
+
 ## Prerequisites
 
 - Arch Linux / Omarchy installed
