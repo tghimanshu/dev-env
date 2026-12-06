@@ -1,6 +1,10 @@
 tap "dopplerhq/doppler", "https://github.com/DopplerHQ/homebrew-doppler.git"
 tap "nikitabobko/tap"
 tap "oven-sh/bun"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Resource monitor with graphs (htop alternative)
+brew "btop"
 # Cross-platform make
 brew "cmake"
 # Command-line tool to interact with exercism.io
@@ -11,6 +15,8 @@ brew "fd"
 brew "ffmpegthumbnailer"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# Syntax-highlighting pager for git diffs
+brew "git-delta"
 # GitHub command-line tool
 brew "gh"
 # Quickly rewrite git repository history
