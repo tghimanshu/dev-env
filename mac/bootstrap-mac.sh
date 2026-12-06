@@ -89,6 +89,10 @@ if command -v nvim &>/dev/null; then
     run nvim --headless "+Lazy! sync" +qa || failed+=("nvim Lazy sync")
 fi
 
+step "macOS defaults"
+# instant window resizes (AeroSpace tiling otherwise animates every window); keeps other animations
+run defaults write -g NSWindowResizeTime -float 0.001
+
 step "Done"
 if [[ ${#failed[@]} -gt 0 ]]; then
     printf '  \033[1;31mneeds attention:\033[0m\n'
