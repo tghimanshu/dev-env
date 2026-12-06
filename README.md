@@ -61,10 +61,7 @@ Each script runs in its own subprocess — failures are isolated and don't affec
 | `install-dev-tools.sh` | lazygit, gh, clang, lldb, cmake, stylua, anki, node, npm |
 | `install-yazi.sh` | Yazi file manager + fd, ripgrep, fzf, zoxide |
 | `install-taskwarrior.sh` | task, timew, vit |
-| `install-wtf.sh` | wtfutil terminal dashboard |
 | `install-ollama.sh` | Ollama (local LLMs) + Open WebUI |
-| `install-startpage.sh` | Custom HTML startpage via systemd on :4000 |
-| `install-lifeos.sh` | Notes structure + Hyprland keybinds |
 | `set-shell.sh` | Sets zsh as default shell |
 
 ## Re-running After Changes
@@ -87,8 +84,6 @@ They are managed with GNU Stow — see `install-dotfiles.sh` for what gets stowe
 | Key | Action |
 |---|---|
 | `Ctrl+F` | Open tmux-sessionizer (project switcher) |
-| `SUPER+D` | Open LifeOS startpage (http://localhost:4000) |
-| `SUPER+SHIFT+T` | Open wtf terminal dashboard |
 | `<leader>nd` | Open today's daily note in Neovim |
 
 ## Legacy / Deprecated

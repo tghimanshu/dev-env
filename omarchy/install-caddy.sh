@@ -8,13 +8,10 @@
 #   2. Recreates the Caddy container on host networking so localhost upstreams work reliably
 #
 # Prerequisites:
-#   - AdGuard Home should publish its web UI on host port 3100
-#   - AdGuard DNS rewrite *.hub.home → <LAN IP> must be active for hostnames to resolve
+#   - *.hub.home must resolve to this machine: install-hub-hosts.sh (/etc/hosts) or your DNS
 #
 # Services proxied:
-#   hub.home          → python startpage (host:4000)
 #   webui.hub.home    → Open WebUI on host (port 3000)
-#   adguard.hub.home  → AdGuard Home on host port 3100
 #   ollama.hub.home   → ollama on host (port 11434)
 #
 # To revert: docker stop caddy && docker rm caddy
@@ -49,16 +46,8 @@ elif [ ! -f "$CADDY_CONFIG_DIR/Caddyfile" ]; then
     admin localhost:2019
 }
 
-http://hub.home {
-    reverse_proxy 127.0.0.1:4000
-}
-
 http://webui.hub.home {
     reverse_proxy 127.0.0.1:3000
-}
-
-http://adguard.hub.home {
-    reverse_proxy 127.0.0.1:3100
 }
 
 http://ollama.hub.home {
@@ -99,13 +88,6 @@ docker run -d \
   --restart unless-stopped \
   "$IMAGE"
 
-if docker ps --format '{{.Names}}' | grep -q '^adguard$'; then
-  if ! docker inspect adguard --format '{{json .NetworkSettings.Ports}}' | grep -q '3100/tcp'; then
-    echo "WARNING: AdGuard is running but host port 3100 is not published."
-    echo "         adguard.hub.home will return 502 until AdGuard is recreated correctly."
-  fi
-fi
-
 if ! getent hosts hub.home >/dev/null 2>&1; then
   echo "WARNING: hub.home names do not resolve on this machine yet."
   echo "         Run: sudo bash $SCRIPT_DIR/install-hub-hosts.sh"
@@ -114,13 +96,9 @@ fi
 echo ""
 echo "Caddy is running on port 80."
 echo ""
-echo "Services (once AdGuard DNS rewrites for *.hub.home are active):"
-echo "  http://hub.home          → startpage"
+echo "Services (once *.hub.home resolves to this machine):"
 echo "  http://webui.hub.home    → Open WebUI (LLM chat)"
-echo "  http://adguard.hub.home  → AdGuard Home"
 echo "  http://ollama.hub.home   → Ollama API"
 echo ""
 echo "Direct port access (always works, no DNS needed):"
 echo "  http://localhost:3000    → Open WebUI"
-echo "  http://localhost:3100    → AdGuard Home"
-echo "  http://localhost:4000    → startpage"

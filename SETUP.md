@@ -17,13 +17,9 @@ Everything in this setup is version-controlled across two repos:
 │   ├── nvim/                   → ~/.config/nvim/
 │   ├── tmux/                   → ~/.config/tmux/
 │   ├── zsh/                    → ~/.zshrc
-│   ├── wtf/                    → ~/.config/wtf/
 │   ├── taskwarrior/            → ~/.config/taskwarrior/
-│   ├── startpage/              → startpage served via systemd on :4000
 │   ├── notes/                  → ~/personal/notes/
 │   ├── ohmyposh/               → ~/.config/ohmyposh/
-│   ├── glance/                 → ~/.config/glance/  (disabled — keep for rollback)
-│   ├── homepage/               → ~/.config/homepage/ (disabled — keep for rollback)
 │   └── local/                  → ~/.local/scripts/
 │
 └── dev-env/omarchy/            ← Install scripts
@@ -32,11 +28,7 @@ Everything in this setup is version-controlled across two repos:
     ├── install-dev-tools.sh    ← CLI tools (lazygit, gh, clang, anki...)
     ├── install-yazi.sh         ← Yazi file manager + deps (fd, rg, fzf, zoxide)
     ├── install-taskwarrior.sh  ← task, timew, vit
-    ├── install-wtf.sh          ← wtfutil terminal dashboard
     ├── install-ollama.sh       ← Ollama (local LLMs) + Open WebUI
-    ├── install-startpage.sh    ← Custom HTML startpage via systemd on :4000
-    ├── install-lifeos.sh       ← LifeOS notes structure + Hyprland keybinds
-    ├── install-glance.sh       ← Glance dashboard via Docker (disabled — keep for rollback)
     ├── install-ghostty.sh      ← Ghostty terminal
     ├── install-stow.sh         ← GNU Stow
     ├── install-zsh.sh          ← Zsh
@@ -175,89 +167,7 @@ twday                                 # alias: see today's tracked time
 
 ---
 
-### 3. wtf Terminal Dashboard (`dotfiles/wtf/`)
-
-**What it is:** A modular, keyboard-driven terminal dashboard. Opens in your terminal — shows tasks, system stats, git activity, GitHub, weather. No browser needed.
-
-**Apply:**
-```bash
-cd ~/personal/dotfiles
-stow -t ~ wtf
-```
-
-**Install:**
-```bash
-sh ~/personal/dev-env/omarchy/install-wtf.sh
-```
-
-**Test:**
-```bash
-wtf                                   # launch the dashboard
-# Use arrow keys / mouse to focus panels
-# Press '?' inside wtf for help
-# Press 'q' or Ctrl+C to quit
-```
-
-**Modules in your config:**
-
-| Panel | Location | Shows |
-|-------|----------|-------|
-| Clock | Top-left | IST + UTC time |
-| System | Mid-left | CPU, RAM, disk |
-| Git Repos | Bottom-left | Uncommitted changes across projects |
-| Taskwarrior | Top-center | Your pending tasks |
-| Scratch Pad | Bottom-center | Quick editable todo list (`~/.config/wtf/todo.md`) |
-| GitHub | Top-right | PRs, issues (needs `GITHUB_TOKEN` env var) |
-| Weather | Bottom-right | Auto-detected location, Celsius |
-
-**GitHub token (for the GitHub panel):**
-```bash
-# Add to ~/.zshrc:
-export GITHUB_TOKEN="ghp_your_token_here"
-# Get a token: github.com → Settings → Developer Settings → Personal Access Tokens
-# Use your Student Pack account
-```
-
----
-
-### 4. Startpage (`dotfiles/startpage/`, `install-startpage.sh`)
-
-**What it is:** A custom HTML startpage served locally via a Python `http.server` systemd user service on port 4000. Accessible from the browser at `http://localhost:4000`. Glance and Homepage configs are kept in dotfiles for easy rollback.
-
-**Apply:**
-```bash
-cd ~/personal/dotfiles
-stow -R -t ~ startpage
-```
-
-**Install & run:**
-```bash
-sh ~/personal/dev-env/omarchy/install-startpage.sh
-```
-
-**Test:**
-```bash
-# Open in browser
-xdg-open http://localhost:4000
-
-# Check service status
-systemctl --user status lifeos-startpage
-
-# Restart
-systemctl --user restart lifeos-startpage
-```
-
-**Rollback to Glance:**
-```bash
-systemctl --user stop lifeos-startpage
-cd ~/personal/dotfiles
-stow -R -t ~ glance
-sh ~/personal/dev-env/omarchy/install-glance.sh
-```
-
----
-
-### 5. Ollama + Open WebUI (`install-ollama.sh`)
+### 3. Ollama + Open WebUI (`install-ollama.sh`)
 
 **What it is:** Run LLMs locally on your laptop. 100% private, no API keys, no cost. Open WebUI gives you a ChatGPT-like browser interface talking to your local models.
 
@@ -293,7 +203,7 @@ providers = {
 
 ---
 
-### 6. Yazi File Manager (`install-yazi.sh`)
+### 4. Yazi File Manager (`install-yazi.sh`)
 
 **What it is:** A blazing fast terminal file manager with image previews, archive browsing, and native Neovim integration.
 
@@ -316,7 +226,7 @@ yazi                                  # open in terminal
 
 ---
 
-### 7. Dev Tools (`install-dev-tools.sh`)
+### 5. Dev Tools (`install-dev-tools.sh`)
 
 Installs: `lazygit`, `gh` (GitHub CLI), `clang`, `lldb`, `cmake`, `stylua`, `anki`, `nodejs`, `npm`, `python-pip`
 

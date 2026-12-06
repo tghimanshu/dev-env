@@ -29,9 +29,7 @@ target_ip = sys.argv[2]
 start_marker = "# >>> omarchy hub.home >>>"
 end_marker = "# <<< omarchy hub.home <<<"
 hostnames = [
-    "hub.home",
     "webui.hub.home",
-    "adguard.hub.home",
     "ollama.hub.home",
 ]
 
@@ -56,7 +54,7 @@ while new_lines and new_lines[-1] == "":
 new_lines.extend([
     "",
     start_marker,
-    f"{target_ip} hub.home webui.hub.home adguard.hub.home ollama.hub.home",
+    f"{target_ip} webui.hub.home ollama.hub.home",
     end_marker,
     "",
 ])

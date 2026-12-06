@@ -58,13 +58,9 @@ if [ -d "$REPO_NAME" ]; then
   # Only back up real directories/files — skip if already a stow symlink (idempotent on re-run)
   { [ -e ~/.config/nvim ]     && [ ! -L ~/.config/nvim ]     && mv ~/.config/nvim     ~/.config/backup/nvim.backup; } 2>/dev/null || true
   { [ -e ~/.config/tmux ]     && [ ! -L ~/.config/tmux ]     && mv ~/.config/tmux     ~/.config/backup/tmux.backup; } 2>/dev/null || true
-  { [ -e ~/.config/wtf ]      && [ ! -L ~/.config/wtf ]      && mv ~/.config/wtf      ~/.config/backup/wtf.backup; }  2>/dev/null || true
   { [ -e ~/.config/hypr ]     && [ ! -L ~/.config/hypr ]     && mv ~/.config/hypr     ~/.config/backup/hypr.backup; } 2>/dev/null || true
   { [ -e ~/.config/waybar ]   && [ ! -L ~/.config/waybar ]   && mv ~/.config/waybar   ~/.config/backup/waybar.backup; } 2>/dev/null || true
   { [ -e ~/.gitconfig ]       && [ ! -L ~/.gitconfig ]       && mv ~/.gitconfig       ~/.config/backup/gitconfig.backup; } 2>/dev/null || true
-  # glance backup disabled — keeping glance config in dotfiles for easy rollback
-  # { [ -e ~/.config/glance ] && [ ! -L ~/.config/glance ] && mv ~/.config/glance ~/.config/backup/glance.backup; } 2>/dev/null || true
-  { [ -e ~/.config/homepage ] && [ ! -L ~/.config/homepage ] && mv ~/.config/homepage ~/.config/backup/homepage.backup; } 2>/dev/null || true
 
   cd "$REPO_NAME"
   # stow zshrc
@@ -75,14 +71,10 @@ if [ -d "$REPO_NAME" ]; then
   stow -R -t ~ ohmyposh
   # stow starship
   stow -R -t ~ local
-  stow -R -t ~ wtf
   stow -R -t ~ taskwarrior
-  stow -R -t ~ startpage
   stow -R -t ~ git
   stow -R -t ~ hypr
   stow -R -t ~ waybar
-  # stow -R -t ~ glance     # disabled — replaced by custom HTML startpage (keep for rollback)
-  # stow -R -t ~ homepage   # disabled — keep for rollback
   stow -R -t ~ notes
 
   add_to_path "$HOME/.local/scripts"
