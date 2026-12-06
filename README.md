@@ -11,7 +11,7 @@ git clone git@github.com:tghimanshu/dev-env.git ~/personal/dev-env
 ```
 
 Installs Homebrew, everything in [`mac/Brewfile`](mac/Brewfile) (formulae, casks, VS Code
-extensions, go/uv/npm tools), clones + stows dotfiles (`zsh git nvim tmux local ohmyposh ghostty`),
+extensions, go/uv/npm tools), clones + stows dotfiles (`zsh git nvim tmux local ohmyposh ghostty aerospace`),
 then installs tmux and nvim plugins. Re-runnable.
 
 Keep the Brewfile honest:
