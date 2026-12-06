@@ -5,7 +5,7 @@ set -uo pipefail
 
 DOTFILES="${DOTFILES:-$HOME/personal/dotfiles}"
 DOTFILES_REPO="git@github.com:tghimanshu/dotfiles.git"
-STOW_PACKAGES=(zsh git nvim tmux local ohmyposh)
+STOW_PACKAGES=(zsh git nvim tmux local ohmyposh ghostty)
 TPM_DIR="$HOME/.local/share/tmux/plugins/tpm"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
