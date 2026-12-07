@@ -84,8 +84,6 @@ brew "yazi"
 brew "zoxide"
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
-# AeroSpace is an i3-like tiling window manager for macOS
-cask "nikitabobko/tap/aerospace", trusted: true
 # Multi-track audio editor and recorder
 cask "audacity"
 # Terminal-based AI coding assistant

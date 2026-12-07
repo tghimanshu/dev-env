@@ -5,7 +5,7 @@ set -uo pipefail
 
 DOTFILES="${DOTFILES:-$HOME/personal/dotfiles}"
 DOTFILES_REPO="git@github.com:tghimanshu/dotfiles.git"
-STOW_PACKAGES=(zsh git nvim tmux local ohmyposh ghostty aerospace)
+STOW_PACKAGES=(zsh git nvim tmux local ohmyposh ghostty)
 TPM_DIR="$HOME/.local/share/tmux/plugins/tpm"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -88,10 +88,6 @@ step "neovim plugins (lazy.nvim)"
 if command -v nvim &>/dev/null; then
     run nvim --headless "+Lazy! sync" +qa || failed+=("nvim Lazy sync")
 fi
-
-step "macOS defaults"
-# instant window resizes (AeroSpace tiling otherwise animates every window); keeps other animations
-run defaults write -g NSWindowResizeTime -float 0.001
 
 step "Done"
 if [[ ${#failed[@]} -gt 0 ]]; then
