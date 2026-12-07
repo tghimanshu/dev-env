@@ -84,8 +84,6 @@ brew "yazi"
 brew "zoxide"
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
-# Window switcher that shows every window (incl. each Chrome profile) with previews
-cask "alt-tab"
 # Multi-track audio editor and recorder
 cask "audacity"
 # Terminal-based AI coding assistant
